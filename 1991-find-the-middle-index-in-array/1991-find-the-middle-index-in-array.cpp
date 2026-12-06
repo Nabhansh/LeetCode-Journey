@@ -4,9 +4,8 @@ public:
     int findMiddleIndex(vector<int>& nums) {
         int total = 0;
 
-        for (int x : nums) {
+        for (int x : nums)
             total += x;
-        }
 
         int leftSum = 0;
 
