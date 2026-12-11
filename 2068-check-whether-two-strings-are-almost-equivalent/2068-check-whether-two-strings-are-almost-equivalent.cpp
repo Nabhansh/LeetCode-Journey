@@ -1,16 +1,17 @@
 class Solution {
 public:
     bool checkAlmostEquivalent(string word1, string word2) {
-        int cnt[26] = {};
+        int freq1[26] = {0};
+        int freq2[26] = {0};
 
-        for (char c : word1)
-            cnt[c - 'a']++;
+        for(char ch : word1)
+            freq1[ch - 'a']++;
 
-        for (char c : word2)
-            cnt[c - 'a']--;
+        for(char ch : word2)
+            freq2[ch - 'a']++;
 
-        for (int i = 0; i < 26; i++) {
-            if (abs(cnt[i]) > 3)
+        for(int i = 0; i < 26; i++) {
+            if(abs(freq1[i] - freq2[i]) > 3)
                 return false;
         }
 
